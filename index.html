@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#070b14">
+  <title>Computer Organization — Midterm Study (Weeks 1–7)</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+    :root {
+      --bg: #070b14;
+      --surface: rgba(18, 24, 38, 0.85);
+      --surface2: rgba(26, 34, 53, 0.9);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f0f4fc;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent2: #22d3ee;
+      --success: #34d399;
+      --error: #f87171;
+      --warning: #fbbf24;
+      --week-color: #6366f1;
+      --w1: #6366f1; --w2: #8b5cf6; --w3: #06b6d4;
+      --w4: #f43f5e; --w5: #f59e0b; --w6: #10b981; --w7: #ec4899;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --nav-h: 0px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% -10%, rgba(99,102,241,.22), transparent),
+        radial-gradient(ellipse 60% 40% at 90% 10%, rgba(34,211,238,.12), transparent),
+        radial-gradient(ellipse 50% 30% at 50% 100%, rgba(236,72,153,.08), transparent);
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .page-wrap { position: relative; z-index: 1; }
+
+    /* Header */
+    .hero {
+      border-bottom: 1px solid var(--border);
+      padding: clamp(2rem, 6vw, 3.5rem) clamp(1rem, 4vw, 2rem) clamp(1.5rem, 4vw, 2.25rem);
+      padding-top: calc(clamp(2rem, 6vw, 3.5rem) + var(--safe-top));
+      text-align: center;
+      position: relative;
+    }
+    .hero-inner { max-width: 720px; margin: 0 auto; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(99,102,241,.12);
+      border: 1px solid rgba(99,102,241,.3);
+      color: #c7d2fe;
+      font-size: clamp(0.65rem, 2vw, 0.75rem);
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    .badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent2);
+      animation: pulse 2s ease infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .5; transform: scale(.85); }
+    }
+    .hero h1 {
+      font-size: clamp(1.75rem, 5.5vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1.1;
+      margin-bottom: .75rem;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: clamp(0.9rem, 2.5vw, 1.05rem);
+      max-width: 480px;
+      margin: 0 auto 1.5rem;
+      line-height: 1.6;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(8px, 2vw, 12px);
+      max-width: 420px;
+      margin: 0 auto;
+    }
+    .stat {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: clamp(10px, 2.5vw, 14px) clamp(8px, 2vw, 16px);
+      font-size: clamp(0.72rem, 2vw, 0.82rem);
+      color: var(--muted);
+      transition: border-color .2s, transform .2s;
+    }
+    .stat:hover { border-color: rgba(99,102,241,.35); transform: translateY(-2px); }
+    .stat strong {
+      display: block;
+      font-size: clamp(1.25rem, 4vw, 1.6rem);
+      font-weight: 800;
+      color: var(--accent2);
+      line-height: 1.2;
+      margin-bottom: 2px;
+    }
+
+    /* Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(7, 11, 20, 0.88);
+      backdrop-filter: blur(20px) saturate(1.4);
+      -webkit-backdrop-filter: blur(20px) saturate(1.4);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 clamp(12px, 3vw, 20px);
+    }
+    .nav-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 10px 0 8px;
+    }
+    .mode-tab {
+      padding: clamp(10px, 2.5vw, 12px) clamp(8px, 2vw, 16px);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: clamp(0.78rem, 2.2vw, 0.88rem);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+      white-space: nowrap;
+      min-height: 44px;
+    }
+    .mode-tab:hover { color: var(--text); border-color: rgba(255,255,255,.15); background: rgba(255,255,255,.03); }
+    .mode-tab.active {
+      background: linear-gradient(135deg, var(--accent), #4f46e5);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(99,102,241,.35);
+    }
+    .week-tabs-wrap {
+      border-top: 1px solid var(--border);
+      padding: 8px 0 10px;
+      overflow: hidden;
+    }
+    .week-tabs-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+      padding-left: 2px;
+    }
+    .week-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .week-tabs::-webkit-scrollbar { display: none; }
+    .week-tab {
+      flex: 0 0 auto;
+      min-width: 52px;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .2s;
+      scroll-snap-align: start;
+    }
+    .week-tab:hover { color: var(--text); border-color: rgba(255,255,255,.15); }
+    .week-tab.active {
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 16px rgba(0,0,0,.3);
+      transform: scale(1.02);
+    }
+    .week-tab[data-week="1"].active { background: var(--w1); box-shadow: 0 4px 20px rgba(99,102,241,.4); }
+    .week-tab[data-week="2"].active { background: var(--w2); box-shadow: 0 4px 20px rgba(139,92,246,.4); }
+    .week-tab[data-week="3"].active { background: var(--w3); box-shadow: 0 4px 20px rgba(6,182,212,.4); }
+    .week-tab[data-week="4"].active { background: var(--w4); box-shadow: 0 4px 20px rgba(244,63,94,.4); }
+    .week-tab[data-week="5"].active { background: var(--w5); box-shadow: 0 4px 20px rgba(245,158,11,.4); }
+    .week-tab[data-week="6"].active { background: var(--w6); box-shadow: 0 4px 20px rgba(16,185,129,.4); }
+    .week-tab[data-week="7"].active { background: var(--w7); box-shadow: 0 4px 20px rgba(236,72,153,.4); }
+
+    /* Main */
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: clamp(1.25rem, 4vw, 2rem) clamp(12px, 3vw, 24px);
+      padding-bottom: calc(clamp(3rem, 8vw, 5rem) + var(--safe-bottom));
+      width: 100%;
+    }
+    #app {
+      animation: fadeUp .35s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Week header */
+    .week-header {
+      display: flex;
+      align-items: flex-start;
+      gap: clamp(12px, 3vw, 18px);
+      margin-bottom: clamp(1.25rem, 4vw, 1.75rem);
+      padding: clamp(16px, 4vw, 22px);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      border-left: 3px solid var(--week-color);
+    }
+    .week-num {
+      width: clamp(44px, 10vw, 56px);
+      height: clamp(44px, 10vw, 56px);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1rem, 3vw, 1.25rem);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .week-header-text { min-width: 0; flex: 1; }
+    .week-header h2 {
+      font-size: clamp(1.15rem, 4vw, 1.55rem);
+      font-weight: 800;
+      letter-spacing: -.025em;
+      line-height: 1.25;
+      word-wrap: break-word;
+    }
+    .week-header p {
+      color: var(--muted);
+      font-size: clamp(0.8rem, 2.5vw, 0.92rem);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    /* Study cards */
+    .topic-grid {
+      display: grid;
+      gap: clamp(10px, 2.5vw, 14px);
+    }
+    @media (min-width: 768px) {
+      .topic-grid { grid-template-columns: repeat(2, 1fr); }
+      .topic-grid .topic-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    }
+    .topic-card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(16px, 4vw, 22px);
+      transition: border-color .2s, transform .2s, box-shadow .2s;
+    }
+    .topic-card:hover {
+      border-color: color-mix(in srgb, var(--week-color) 40%, transparent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(0,0,0,.2);
+    }
+    .topic-card h3 {
+      font-size: clamp(0.88rem, 2.5vw, 0.98rem);
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+    }
+    .topic-card h3::before {
+      content: '';
+      width: 4px;
+      height: 18px;
+      border-radius: 2px;
+      background: var(--week-color);
+      flex-shrink: 0;
+    }
+    .topic-card ul { list-style: none; }
+    .topic-card li {
+      padding: 6px 0 6px 18px;
+      position: relative;
+      font-size: clamp(0.82rem, 2.2vw, 0.9rem);
+      color: #c5cfe0;
+      line-height: 1.55;
+    }
+    .topic-card li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 13px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--week-color);
+      opacity: .7;
+    }
+    .formula-box {
+      background: rgba(0,0,0,.25);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: clamp(12px, 3vw, 16px);
+      margin-top: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.72rem, 2vw, 0.82rem);
+      color: var(--accent2);
+      line-height: 1.85;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Quiz */
+    .quiz-progress {
+      display: flex;
+      align-items: center;
+      gap: clamp(8px, 2vw, 12px);
+      margin-bottom: clamp(16px, 4vw, 24px);
+      flex-wrap: wrap;
+    }
+    .progress-bar {
+      flex: 1 1 120px;
+      height: 8px;
+      background: rgba(255,255,255,.06);
+      border-radius: 999px;
+      overflow: hidden;
+      min-width: 80px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--week-color), var(--accent2));
+      border-radius: 999px;
+      transition: width .4s cubic-bezier(.4,0,.2,1);
+    }
+    .progress-label { font-size: 0.82rem; color: var(--muted); white-space: nowrap; font-weight: 600; }
+    .score-badge {
+      background: rgba(52,211,153,.12);
+      border: 1px solid rgba(52,211,153,.25);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--success);
+      white-space: nowrap;
+    }
+
+    .quiz-card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 2px);
+      padding: clamp(18px, 4vw, 32px);
+      margin-bottom: 16px;
+    }
+    .q-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--week-color);
+      margin-bottom: 10px;
+    }
+    .q-text {
+      font-size: clamp(1rem, 3.5vw, 1.15rem);
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: clamp(16px, 4vw, 22px);
+    }
+    .options { display: grid; gap: clamp(8px, 2vw, 10px); }
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: clamp(10px, 2.5vw, 14px);
+      padding: clamp(12px, 3vw, 15px) clamp(14px, 3vw, 18px);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all .2s;
+      font-size: clamp(0.85rem, 2.5vw, 0.93rem);
+      background: rgba(255,255,255,.02);
+      min-height: 52px;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .option:hover:not(.disabled) {
+      border-color: color-mix(in srgb, var(--week-color) 50%, transparent);
+      background: color-mix(in srgb, var(--week-color) 8%, transparent);
+    }
+    .option .letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(255,255,255,.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      transition: all .2s;
+    }
+    .option .opt-text { flex: 1; padding-top: 4px; line-height: 1.45; }
+    .option.selected {
+      border-color: var(--week-color);
+      background: color-mix(in srgb, var(--week-color) 12%, transparent);
+    }
+    .option.selected .letter { background: var(--week-color); color: #fff; }
+    .option.correct { border-color: var(--success); background: rgba(52,211,153,.1); }
+    .option.correct .letter { background: var(--success); color: #0b0f19; }
+    .option.wrong { border-color: var(--error); background: rgba(248,113,113,.08); }
+    .option.wrong .letter { background: var(--error); color: #fff; }
+    .option.disabled { cursor: default; }
+
+    .explanation {
+      margin-top: 16px;
+      padding: clamp(12px, 3vw, 16px);
+      background: rgba(52,211,153,.08);
+      border: 1px solid rgba(52,211,153,.2);
+      border-radius: var(--radius-sm);
+      font-size: clamp(0.82rem, 2.5vw, 0.9rem);
+      color: #a7f3d0;
+      display: none;
+      line-height: 1.55;
+    }
+    .explanation.show { display: block; animation: fadeUp .3s ease; }
+
+    .quiz-controls {
+      display: flex;
+      gap: 10px;
+      margin-top: clamp(16px, 4vw, 22px);
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: clamp(11px, 2.5vw, 13px) clamp(18px, 4vw, 26px);
+      border-radius: 11px;
+      border: none;
+      font-family: inherit;
+      font-size: clamp(0.85rem, 2.5vw, 0.92rem);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .2s;
+      min-height: 48px;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--week-color), color-mix(in srgb, var(--week-color) 70%, #000));
+      color: #fff;
+      flex: 1 1 auto;
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+    .btn-secondary {
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: rgba(255,255,255,.2); background: rgba(255,255,255,.08); }
+    .btn-success {
+      background: linear-gradient(135deg, var(--success), #059669);
+      color: #0b0f19;
+      flex: 1 1 auto;
+    }
+    .btn-success:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    /* Results */
+    .results {
+      text-align: center;
+      padding: clamp(2rem, 6vw, 3.5rem) clamp(1rem, 4vw, 2rem);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 4px);
+    }
+    .results-ring {
+      width: clamp(120px, 30vw, 160px);
+      height: clamp(120px, 30vw, 160px);
+      border-radius: 50%;
+      margin: 0 auto 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: conic-gradient(var(--week-color) calc(var(--pct) * 1%), rgba(255,255,255,.06) 0);
+      position: relative;
+    }
+    .results-ring::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      background: var(--bg);
+    }
+    .results-score {
+      position: relative;
+      font-size: clamp(1.75rem, 6vw, 2.5rem);
+      font-weight: 800;
+      color: var(--accent2);
+      line-height: 1;
+    }
+    .results h3 { font-size: clamp(1.2rem, 4vw, 1.6rem); font-weight: 800; margin-bottom: 8px; }
+    .results p { color: var(--muted); margin-bottom: 1.5rem; font-size: clamp(0.88rem, 2.5vw, 1rem); }
+    .results .quiz-controls { justify-content: center; }
+
+    /* Answer key */
+    .answer-list { display: grid; gap: clamp(8px, 2vw, 10px); }
+    .answer-item {
+      background: var(--surface);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: clamp(14px, 3vw, 18px);
+      transition: border-color .2s;
+    }
+    .answer-item:hover { border-color: rgba(255,255,255,.12); }
+    .answer-item .q-label {
+      font-size: 0.72rem;
+      color: var(--week-color);
+      font-weight: 700;
+      letter-spacing: .05em;
+      margin-bottom: 4px;
+    }
+    .answer-item .q-short {
+      font-size: clamp(0.85rem, 2.5vw, 0.92rem);
+      font-weight: 600;
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
+    .answer-item .ans {
+      font-size: clamp(0.82rem, 2.5vw, 0.88rem);
+      color: var(--success);
+      font-weight: 700;
+    }
+    .answer-item .exp {
+      font-size: clamp(0.78rem, 2.2vw, 0.84rem);
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Tablet+ */
+    @media (min-width: 640px) {
+      .nav-row { flex-direction: row; align-items: center; gap: 16px; }
+      .mode-tabs {
+        display: flex;
+        flex: 0 0 auto;
+        padding: 10px 0;
+        grid-template-columns: unset;
+      }
+      .mode-tab { flex: 0 0 auto; min-width: unset; }
+      .week-tabs-wrap {
+        flex: 1;
+        border-top: none;
+        border-left: 1px solid var(--border);
+        padding: 10px 0 10px 16px;
+        min-width: 0;
+      }
+      .week-tabs-label { display: none; }
+      .week-tab { min-width: 44px; width: 44px; padding: 0; }
+      .btn-primary, .btn-success { flex: 0 0 auto; }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-stats { max-width: 480px; }
+      main { max-width: 960px; }
+    }
+
+    @media (max-width: 639px) {
+      .quiz-controls .btn { width: 100%; }
+      .quiz-controls .btn-secondary { order: 3; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="badge">Midterm Exam Prep</div>
+    <h1>Computer <span>Organization</span></h1>
+    <p>Study guide &amp; quiz mode for Weeks 1–7. Good luck on your exam!</p>
+    <div class="hero-stats">
+      <div class="stat"><strong>7</strong>Weeks</div>
+      <div class="stat"><strong id="total-q">84</strong>Questions</div>
+      <div class="stat"><strong>3</strong>Modes</div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-row">
+      <div class="mode-tabs">
+        <button class="mode-tab active" data-mode="study">Study</button>
+        <button class="mode-tab" data-mode="quiz">Quiz</button>
+        <button class="mode-tab" data-mode="answers">Answers</button>
+      </div>
+      <div class="week-tabs-wrap">
+        <div class="week-tabs-label">Select Week</div>
+        <div class="week-tabs" id="week-tabs">
+          <button class="week-tab active" data-week="1">W1</button>
+          <button class="week-tab" data-week="2">W2</button>
+          <button class="week-tab" data-week="3">W3</button>
+          <button class="week-tab" data-week="4">W4</button>
+          <button class="week-tab" data-week="5">W5</button>
+          <button class="week-tab" data-week="6">W6</button>
+          <button class="week-tab" data-week="7">W7</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main id="app"></main>
+
+</div>
+
+<script>
+const WEEKS = {
+  1: {
+    title: "Introduction to Computers",
+    subtitle: "Chapter 1 — Computer basics, categories, software & networks",
+    color: "#6366f1",
+    topics: [
+      { title: "What is a Computer?", items: [
+        "An electronic device operating under the control of instructions stored in its own memory.",
+        "Accepts data, processes it into information, and produces output.",
+        "The information processing cycle: Input → Process → Output → Storage."
+      ]},
+      { title: "Computer Components", items: [
+        "CPU (Central Processing Unit) — interprets and carries out basic instructions.",
+        "Memory — holds data, instructions, and information waiting to be processed.",
+        "Input devices — keyboard, mouse, digital pen.",
+        "Output devices — monitor, printer, speakers.",
+        "Storage devices — hard disk, USB flash drive, memory cards."
+      ]},
+      { title: "Categories of Computers", items: [
+        "Supercomputer — fastest, most powerful, most expensive; complex math calculations.",
+        "Mainframe — very powerful, supports thousands of connected users.",
+        "Server — controls access to network resources; centralized storage.",
+        "Desktop / Notebook — personal computers for individual users.",
+        "Mobile devices — smartphones, tablets, PDAs, handheld game consoles.",
+        "Embedded computer — special-purpose computer inside a larger product."
+      ]},
+      { title: "Software Types", items: [
+        "System software — controls operations of the computer (OS, utility programs).",
+        "Application software — programs that make users productive (Word, Excel).",
+        "GUI (Graphical User Interface) — interact using text, graphics, and icons.",
+        "Mac OS X for Apple; Windows OS for PC and compatibles."
+      ]},
+      { title: "Networks & Internet", items: [
+        "Network — collection of computers and devices connected together.",
+        "Internet — worldwide collection of networks.",
+        "World Wide Web — billions of documents (Web pages) on the Internet.",
+        "Client/workstation requests resources from a server."
+      ]}
+    ],
+    questions: [
+      { q: "What is the information processing cycle?", opts: ["Input → Output → Storage → Process", "Input → Process → Output → Storage", "Process → Input → Storage → Output", "Storage → Input → Process → Output"], ans: 1, exp: "The cycle is Input (data entered) → Process (CPU works on it) → Output (results shown) → Storage (saved for later)." },
+      { q: "Which type of computer is the fastest and most expensive?", opts: ["Mainframe", "Supercomputer", "Server", "Desktop"], ans: 1, exp: "Supercomputers are the fastest, most powerful, and most expensive — used for complex mathematical calculations." },
+      { q: "What does CPU stand for?", opts: ["Central Processing Unit", "Computer Personal Unit", "Central Program Utility", "Core Processing Utility"], ans: 0, exp: "CPU = Central Processing Unit. Also called the processor — it interprets and carries out instructions." },
+      { q: "System software is designed to:", opts: ["Make users more productive with word processing", "Control operations of the computer and its devices", "Browse the World Wide Web", "Play video games"], ans: 1, exp: "System software (OS, utilities) controls the computer. Application software helps users be productive." },
+      { q: "A GUI allows users to interact using:", opts: ["Only text commands", "Text, graphics, and visual images like icons", "Voice commands only", "Binary code"], ans: 1, exp: "GUI = Graphical User Interface — uses text, graphics, and icons for interaction." },
+      { q: "What is a server?", opts: ["A personal laptop", "A computer that controls access to network resources", "An input device", "A type of printer"], ans: 1, exp: "Servers provide centralized storage and control access to network resources for clients/workstations." },
+      { q: "The World Wide Web consists of:", opts: ["Physical cables connecting computers", "Billions of documents called Web pages", "Only email messages", "Operating system files"], ans: 1, exp: "The WWW is billions of Web pages available to anyone connected to the Internet." },
+      { q: "An embedded computer is:", opts: ["A desktop PC", "A special-purpose computer inside a larger product", "A supercomputer", "A network router only"], ans: 1, exp: "Embedded computers function as components within larger products (cars, appliances, etc.)." },
+      { q: "Which OS is typically used on Apple Macintosh computers?", opts: ["Windows", "Linux", "Mac OS X", "DOS"], ans: 2, exp: "Apple Macintosh computers typically use Mac OS X." },
+      { q: "What is computer literacy (digital literacy)?", opts: ["Knowing how to build a computer", "Current knowledge and understanding of computers and technology", "Only programming skills", "Hardware repair skills"], ans: 1, exp: "Computer/digital literacy means having current knowledge and understanding of computers and related technology." },
+      { q: "A mainframe computer:", opts: ["Is a handheld device", "Supports thousands of connected users", "Is the smallest type of computer", "Has no network capability"], ans: 1, exp: "Mainframes are very powerful, expensive computers supporting thousands of connected users." },
+      { q: "Utility programs allow the user to:", opts: ["Play games", "Perform maintenance-type tasks on the computer", "Browse the web only", "Design graphics"], ans: 1, exp: "Utility programs help with system maintenance tasks like disk cleanup, antivirus, etc." }
+    ]
+  },
+  2: {
+    title: "The System Unit & Processor",
+    subtitle: "Chapter 2 — CPU, memory, motherboard, buses & ports",
+    color: "#8b5cf6",
+    topics: [
+      { title: "The Processor (CPU)", items: [
+        "Interprets and carries out basic instructions that operate a computer.",
+        "Control Unit — directs and coordinates operations.",
+        "ALU (Arithmetic Logic Unit) — performs arithmetic, comparison, and other operations.",
+        "Leading manufacturers: Intel and AMD.",
+        "Machine cycle: fetch → decode → execute → store (repeated for every instruction).",
+        "Pipelining — fetch second instruction before completing the first.",
+        "Word size — number of bits the processor can interpret at one time."
+      ]},
+      { title: "Memory", items: [
+        "Stores instructions waiting to be executed, data needed, and results.",
+        "RAM — volatile, contents lost when power off; on memory modules in memory slots.",
+        "ROM — non-volatile, permanently recorded.",
+        "Cache — faster smaller memory that accelerates slower larger memory.",
+        "Flash memory — can be erased electronically and rewritten.",
+        "Access time — time for processor to read from memory.",
+        "Sizes: KB, MB, GB, TB."
+      ]},
+      { title: "Data Representation", items: [
+        "Computer circuits: 0 = no electrical charge, 1 = presence of charge.",
+        "Bit — single 0 or 1. Byte — 8 bits grouped together; represents one character.",
+        "ASCII — American Standard Code for Information Interchange; most widely used coding scheme."
+      ]},
+      { title: "Motherboard & Buses", items: [
+        "Motherboard — main circuit board of the system unit.",
+        "Northbridge — connects to CPU via FSB; contains memory controller.",
+        "Southbridge — slower; handles PCI bus and peripherals.",
+        "FSB (Front Side Bus) — connects CPU to Northbridge (533–1333 MHz).",
+        "Bus — circuit connecting parts of motherboard; more data = faster.",
+        "Expansion slot — socket on motherboard for adapter cards.",
+        "USB port — connects up to 127 peripherals with one connector."
+      ]},
+      { title: "Ports & Adapters", items: [
+        "Adapter card — enhances system unit functions or connects peripherals.",
+        "Port replicator — external device with built-in ports.",
+        "Docking station — attaches to mobile computer.",
+        "Plug and Play — computer auto-configures devices on install.",
+        "Drive bay — opening for installing additional equipment."
+      ]}
+    ],
+    questions: [
+      { q: "The Control Unit is responsible for:", opts: ["Arithmetic calculations", "Directing and coordinating operations", "Storing data permanently", "Displaying output"], ans: 1, exp: "The Control Unit directs and coordinates most operations in the computer." },
+      { q: "The ALU performs:", opts: ["Only storage tasks", "Arithmetic, comparison, and other operations", "Network communication", "Booting the OS"], ans: 1, exp: "ALU = Arithmetic Logic Unit — handles math, comparisons, and logical operations." },
+      { q: "How many bits are in a byte?", opts: ["4", "8", "16", "32"], ans: 1, exp: "Eight bits grouped together = one byte, which represents a single character." },
+      { q: "Which memory type is volatile (loses data when power is off)?", opts: ["ROM", "Flash", "RAM", "Hard disk"], ans: 2, exp: "RAM (Random Access Memory) is volatile — contents are lost when power is removed." },
+      { q: "Cache memory is used to:", opts: ["Store the OS permanently", "Speed up processing by storing frequently used data/instructions", "Connect to the network", "Print documents"], ans: 1, exp: "Cache uses faster, smaller memory to accelerate access to frequently used instructions and data." },
+      { q: "ASCII is:", opts: ["A type of RAM", "The most widely used coding scheme to represent data", "A CPU manufacturer", "A type of bus"], ans: 1, exp: "ASCII = American Standard Code for Information Interchange — standard character encoding." },
+      { q: "The Northbridge connects the CPU to memory via:", opts: ["USB", "Front Side Bus (FSB)", "Southbridge only", "Power supply"], ans: 1, exp: "Northbridge connects to CPU via FSB and contains the memory controller for fast RAM access." },
+      { q: "A machine cycle consists of:", opts: ["Input and output only", "Fetch, decode, execute, and store", "Boot and shutdown", "Read and write only"], ans: 1, exp: "For every instruction, the processor repeats: fetch → decode → execute → store." },
+      { q: "Pipelining allows:", opts: ["Multiple CPUs in one chip", "Fetching a second instruction before completing the first", "Permanent data storage", "Wireless communication"], ans: 1, exp: "Pipelining overlaps instruction stages — fetch next instruction while executing current one." },
+      { q: "The motherboard is:", opts: ["The power supply", "The main circuit board of the system unit", "A type of memory", "An input device"], ans: 1, exp: "The motherboard is the main circuit board containing CPU socket, memory slots, expansion slots, etc." },
+      { q: "A USB port can connect up to how many peripherals?", opts: ["16", "32", "64", "127"], ans: 3, exp: "A single USB port can connect up to 127 different peripherals (often via a USB hub)." },
+      { q: "Access time refers to:", opts: ["How long the computer has been on", "Time for the processor to read from memory", "Internet connection speed", "Time to print a page"], ans: 1, exp: "Access time = the amount of time it takes the processor to read data from memory." }
+    ]
+  },
+  3: {
+    title: "Number Systems",
+    subtitle: "Hexadecimal, Decimal & Binary Conversions",
+    color: "#06b6d4",
+    topics: [
+      { title: "Hexadecimal to Decimal", items: [
+        "Each hex digit represents a power of 16.",
+        "Hex digits: 0–9 and A=10, B=11, C=12, D=13, E=14, F=15."
+      ], formula: "62C₁₆ = 6×16² + 2×16¹ + 12×16⁰\n     = 1536 + 32 + 12\n     = 1580₁₀" },
+      { title: "Decimal to Hexadecimal", items: [
+        "Repeatedly divide by 16; remainders (in reverse) give hex digits.",
+        "Remainders 10–15 become A–F."
+      ], formula: "300 ÷ 16 = 18 r 12 (C)\n 18 ÷ 16 =  1 r  2\n  1 ÷ 16 =  0 r  1\n\n300₁₀ = 12C₁₆" },
+      { title: "Decimal to Binary", items: [
+        "Repeatedly divide by 2; remainders (read bottom to top) give binary digits."
+      ], formula: "300 ÷ 2 = 150 r 0\n150 ÷ 2 =  75 r 0\n 75 ÷ 2 =  37 r 1\n 37 ÷ 2 =  18 r 1\n 18 ÷ 2 =   9 r 0\n  9 ÷ 2 =   4 r 1\n  4 ÷ 2 =   2 r 0\n  2 ÷ 2 =   1 r 0\n  1 ÷ 2 =   0 r 1\n\n300₁₀ = 100101100₂" },
+      { title: "Binary to Decimal", items: [
+        "Multiply each bit by its power of 2 (rightmost = 2⁰) and sum."
+      ], formula: "01110000₂ = 0×2⁷ + 1×2⁶ + 1×2⁵ + 1×2⁴\n            + 0×2³ + 0×2² + 0×2¹ + 0×2⁰\n            = 64 + 32 + 16\n            = 112₁₀" }
+    ],
+    questions: [
+      { q: "Convert 62C₁₆ to decimal:", opts: ["1580", "1480", "1620", "1500"], ans: 0, exp: "6×256 + 2×16 + 12×1 = 1536 + 32 + 12 = 1580." },
+      { q: "Convert 300₁₀ to hexadecimal:", opts: ["1BC", "12C", "2AC", "1AC"], ans: 1, exp: "300÷16=18r12(C), 18÷16=1r2, 1÷16=0r1 → 12C₁₆." },
+      { q: "Convert 300₁₀ to binary:", opts: ["100101100", "100110100", "100111100", "100100100"], ans: 0, exp: "Repeated division by 2 gives remainders: 100101100₂." },
+      { q: "Convert 01110000₂ to decimal:", opts: ["112", "120", "104", "96"], ans: 0, exp: "64+32+16 = 112. (Bits at positions 6,5,4 are set.)" },
+      { q: "What is the hex digit C in decimal?", opts: ["10", "11", "12", "13"], ans: 2, exp: "C = 12 in decimal. (A=10, B=11, C=12, D=13, E=14, F=15)" },
+      { q: "What is the hex digit F in decimal?", opts: ["14", "15", "16", "13"], ans: 1, exp: "F = 15 in decimal." },
+      { q: "How many bits are in the binary number 100101100?", opts: ["7", "8", "9", "10"], ans: 2, exp: "100101100 has 9 binary digits (bits)." },
+      { q: "To convert decimal to hex, you divide by:", opts: ["2", "8", "10", "16"], ans: 3, exp: "Hex is base-16, so divide by 16 and use remainders as hex digits." },
+      { q: "To convert decimal to binary, you divide by:", opts: ["2", "8", "10", "16"], ans: 0, exp: "Binary is base-2, so repeatedly divide by 2 and collect remainders." },
+      { q: "What is 1×16¹ + 2×16⁰ in decimal?", opts: ["18", "28", "32", "12"], ans: 0, exp: "16 + 2 = 18. This is hex 12₁₆ = 18₁₀." },
+      { q: "The rightmost bit in binary represents:", opts: ["2⁷", "2⁴", "2¹", "2⁰"], ans: 3, exp: "The rightmost bit is the ones place = 2⁰." },
+      { q: "1A₁₆ in decimal equals:", opts: ["26", "36", "16", "20"], ans: 0, exp: "1×16 + 10(A) = 16 + 10 = 26." }
+    ]
+  },
+  4: {
+    title: "Computer Security",
+    subtitle: "Chapter 4 — Risks, threats, protection & safety",
+    color: "#f43f5e",
+    topics: [
+      { title: "Security Risks", items: [
+        "Computer security risk — any event that could cause loss or damage to hardware, software, data, or processing capability.",
+        "Cybercrime — online or Internet-based illegal act.",
+        "System failure — prolonged malfunction of a computer.",
+        "Information theft — stealing personal or confidential information."
+      ]},
+      { title: "Online Threats", items: [
+        "Phishing — official-looking email to obtain personal/financial info.",
+        "Pharming — obtaining info via spoofing (fake websites).",
+        "Spoofing — making transmission appear legitimate to a trusted source.",
+        "DoS attack — disrupts access to Internet services.",
+        "Botnet — group of compromised computers (zombies) on a network.",
+        "Back door — program allowing bypass of security controls."
+      ]},
+      { title: "Protection Methods", items: [
+        "Encryption — converts readable data into unreadable characters.",
+        "Digital signature — encrypted code verifying sender identity.",
+        "Firewall — controls incoming/outgoing network traffic.",
+        "Surge protector & UPS — protect from electrical power problems.",
+        "Backup — duplicate of file/program/disk for recovery.",
+        "Offsite backup — stored in a location separate from computer site.",
+        "Cookie — small text file stored on your computer by a Web server."
+      ]},
+      { title: "Access Control", items: [
+        "Possessed object — item you carry to gain access (smart card, key fob).",
+        "PIN — Personal Identification Number, often combined with other auth.",
+        "Digital forensics — discovery and analysis of evidence on computers/networks.",
+        "Intrusion detection software — monitors for unauthorized access."
+      ]}
+    ],
+    questions: [
+      { q: "Phishing is:", opts: ["A hardware failure", "A scam using official-looking email to steal personal info", "A type of encryption", "A backup method"], ans: 1, exp: "Phishing sends fake official emails to trick users into revealing personal/financial information." },
+      { q: "Encryption converts readable data into:", opts: ["Compressed files", "Unreadable characters to prevent unauthorized access", "Backup copies", "Digital signatures"], ans: 1, exp: "Encryption scrambles data so only authorized parties with the key can read it." },
+      { q: "A UPS (Uninterruptable Power Supply) protects against:", opts: ["Viruses", "Electrical power problems", "Phishing attacks", "Data theft"], ans: 1, exp: "UPS provides backup power during outages and protects against power variations." },
+      { q: "A botnet is:", opts: ["A single infected computer", "A group of compromised computers connected to a network", "A firewall type", "An encryption algorithm"], ans: 1, exp: "Botnet = network of compromised (zombie) computers controlled by an attacker." },
+      { q: "A digital signature is used to:", opts: ["Sign physical documents", "Verify the identity of the sender of an electronic message", "Encrypt the entire hard drive", "Create backups"], ans: 1, exp: "Digital signatures use encrypted codes to verify sender identity and message integrity." },
+      { q: "Spoofing makes a transmission appear:", opts: ["Encrypted", "Legitimate to a trusted source", "Deleted", "Compressed"], ans: 1, exp: "Spoofing disguises communication to appear as if from a legitimate, trusted source." },
+      { q: "A DoS (Denial of Service) attack:", opts: ["Steals passwords silently", "Disrupts computer access to Internet services", "Creates backup files", "Updates the BIOS"], ans: 1, exp: "DoS attacks overwhelm systems to disrupt or deny access to services." },
+      { q: "A cookie is:", opts: ["A virus", "A small text file stored on your computer by a Web server", "A hardware device", "An encryption key"], ans: 1, exp: "Cookies are small text files websites store on your computer for tracking/preferences." },
+      { q: "A back door in a program allows users to:", opts: ["Print documents", "Bypass security controls", "Increase CPU speed", "Connect to Wi-Fi"], ans: 1, exp: "Back doors are hidden ways to bypass normal security controls — often placed by attackers." },
+      { q: "Digital forensics involves:", opts: ["Building new computers", "Discovery, collection, and analysis of evidence on computers/networks", "Writing application software", "Designing websites"], ans: 1, exp: "Digital forensics discovers and analyzes digital evidence for legal/investigative purposes." },
+      { q: "An offsite backup is stored:", opts: ["On the same computer", "In a location separate from the computer site", "In RAM", "On the CPU"], ans: 1, exp: "Offsite backups protect data if the primary site is destroyed or compromised." },
+      { q: "Pharming differs from phishing because it uses:", opts: ["Phone calls", "Spoofing (fake websites) instead of email", "Physical theft", "Hardware damage"], ans: 1, exp: "Pharming redirects users to fake websites via spoofing rather than using email lures." }
+    ]
+  },
+  5: {
+    title: "Principles of Computer Design",
+    subtitle: "Processing types, protection rings, process states & memory",
+    color: "#f59e0b",
+    topics: [
+      { title: "Processing Types", items: [
+        "Single state — handles only one security level at a time.",
+        "Multistate — handles multiple security levels simultaneously with isolation.",
+        "Multitasking — OS simulates running two+ tasks (PC OS like Windows/Linux).",
+        "Multiprocessing — multiple CPUs execute tasks (e.g., database server).",
+        "Multiprogramming — pseudo-simultaneous on single processor (mainframes).",
+        "Multithreading — multiple threads within a single process (less overhead)."
+      ]},
+      { title: "Protection Rings", items: [
+        "Ring 0 — kernel; highest privilege, always resident in memory.",
+        "Ring 1 — remaining OS components.",
+        "Ring 2 — I/O drivers and system utilities.",
+        "Ring 3 — applications and user programs (lowest privilege).",
+        "Kernel/privileged mode = rings 0–2; User mode = ring 3."
+      ]},
+      { title: "Process States", items: [
+        "Ready — has all resources, waiting to be scheduled on CPU.",
+        "Running — actively executing on CPU.",
+        "Waiting (Blocked) — waiting for a resource or I/O interrupt.",
+        "Supervisory — needs higher privileges (config changes, drivers).",
+        "Stopped — finished or terminated; resources recovered.",
+        "Time slice — fixed chunk of CPU time before returning to queue."
+      ]},
+      { title: "Operating Modes", items: [
+        "User mode — limited instruction set; protects system from user apps.",
+        "Privileged/Kernel mode — full CPU instruction set for the OS.",
+        "Virtual Machine (VM) — isolated simulated environment for safe execution."
+      ]},
+      { title: "Memory & Firmware", items: [
+        "ROM — read-only; contains bootstrap info; burned at factory.",
+        "RAM — read/write volatile memory.",
+        "DMA — Direct Memory Access; devices transfer data without CPU mediation.",
+        "BIOS — Basic Input/Output System; starts computer, loads OS.",
+        "Firmware — software stored in ROM chip (also called microcode).",
+        "TPM — Trusted Platform Module; hardware cryptography for encryption."
+      ]}
+    ],
+    questions: [
+      { q: "In the 4-ring protection model, applications run at:", opts: ["Ring 0", "Ring 1", "Ring 2", "Ring 3"], ans: 3, exp: "Ring 3 is the outermost ring where applications and user programs run." },
+      { q: "The kernel occupies which protection ring?", opts: ["Ring 0", "Ring 1", "Ring 2", "Ring 3"], ans: 0, exp: "Ring 0 = innermost, highest privilege. The kernel always resides here." },
+      { q: "Ring 2 contains:", opts: ["User applications", "I/O drivers and system utilities", "The kernel only", "Web browsers"], ans: 1, exp: "Ring 2 holds I/O drivers and system utilities with some privileges." },
+      { q: "A process in the Ready state:", opts: ["Is waiting for a printer", "Has all resources and waits to be scheduled", "Has been terminated", "Is installing drivers"], ans: 1, exp: "Ready = process has everything it needs and waits for CPU scheduling." },
+      { q: "When a process waits for a file to open, it enters:", opts: ["Ready state", "Running state", "Waiting (Blocked) state", "Stopped state"], ans: 2, exp: "Waiting/Blocked = process ready to continue but waiting for a resource or I/O." },
+      { q: "Multithreading differs from multitasking because:", opts: ["It uses multiple CPUs", "Multiple tasks run within a single process", "It only works on mainframes", "It requires no OS"], ans: 1, exp: "Multithreading = multiple threads in ONE process. Multitasking = multiple processes." },
+      { q: "Multiprocessing uses:", opts: ["One CPU with time slices", "Multiple processors/CPUs", "Only batch processing", "No operating system"], ans: 1, exp: "Multiprocessing harnesses multiple CPUs to execute tasks, often in parallel." },
+      { q: "ROM memory is:", opts: ["Volatile and read/write", "Read-only; contents set at factory", "The same as RAM", "Used only for caching"], ans: 1, exp: "ROM = Read-Only Memory. Contents burned in at factory; used for bootstrap code." },
+      { q: "BIOS is responsible for:", opts: ["Running user applications", "Starting the computer and loading the OS from disk", "Managing network traffic", "Printing documents"], ans: 1, exp: "BIOS = Basic Input/Output System — primitive startup instructions before OS loads." },
+      { q: "DMA (Direct Memory Access) allows:", opts: ["CPU to run faster", "Devices to transfer data to RAM without CPU mediation", "Users to access ring 0", "Encryption of the hard drive"], ans: 1, exp: "DMA lets devices (disk drives, etc.) access memory directly, freeing the CPU." },
+      { q: "User mode protects the system by:", opts: ["Allowing all instructions", "Limiting the instruction set available to applications", "Running the kernel", "Disabling all I/O"], ans: 1, exp: "User mode restricts apps to a safe subset of CPU instructions." },
+      { q: "TPM (Trusted Platform Module) is used for:", opts: ["Increasing RAM speed", "Hardware-based cryptography and encryption keys", "Connecting USB devices", "Displaying graphics"], ans: 1, exp: "TPM is a cryptoprocessor chip for securely storing/processing encryption keys." }
+    ]
+  },
+  6: {
+    title: "Output Devices",
+    subtitle: "Chapter 6 — Printers, displays, audio & other output",
+    color: "#10b981",
+    topics: [
+      { title: "What is Output?", items: [
+        "Output is data that has been processed into a useful form.",
+        "An output device conveys information to one or more people.",
+        "Hard copy / printout — printed information on physical medium."
+      ]},
+      { title: "Printers", items: [
+        "Impact printer — strikes inked ribbon against paper (dot-matrix, line printer).",
+        "Nonimpact printer — no striking (ink-jet, laser, thermal).",
+        "Ink-jet — sprays liquid ink; higher dpi = higher quality.",
+        "Dot-matrix — wire pins strike inked ribbon.",
+        "Line printer — prints an entire line at a time.",
+        "Thermal — heated pins on heat-sensitive paper.",
+        "MFP (Multifunction Peripheral) — prints, scans, copies, sometimes faxes.",
+        "Plotter — high-quality drawings; large-format for photo-realistic prints."
+      ]},
+      { title: "Display Devices", items: [
+        "Monitor — separate peripheral display device.",
+        "LCD — Liquid Crystal Display using liquid compound.",
+        "CRT — Cathode Ray Tube; larger footprint than LCD.",
+        "Plasma — gas plasma technology; screens up to 150 inches.",
+        "Resolution — number of horizontal and vertical pixels.",
+        "GPU — Graphics Processing Unit; controls graphics display.",
+        "Ports: DVI, HDMI, DisplayPort for digital LCD signals."
+      ]},
+      { title: "Audio & Other Output", items: [
+        "Audio output — speakers, headphones (outside ear), earbuds (inside ear canal).",
+        "Data projector — projects screen onto larger display (LCD, DLP).",
+        "Interactive whiteboard — touch-sensitive display board.",
+        "Force-feedback — physical resistance response to user actions.",
+        "Mobile printer — small, battery-powered, portable printing."
+      ]}
+    ],
+    questions: [
+      { q: "Output is defined as:", opts: ["Raw data entered by the user", "Data processed into a useful form", "Permanent storage on disk", "Electricity in circuits"], ans: 1, exp: "Output = processed data in a useful, human-readable or usable form." },
+      { q: "An impact printer:", opts: ["Sprays ink without touching paper", "Strikes an inked ribbon against paper", "Uses heat-sensitive paper only", "Projects onto a screen"], ans: 1, exp: "Impact printers physically strike a ribbon against paper (dot-matrix, line printers)." },
+      { q: "An ink-jet printer:", opts: ["Uses wire pins and ribbon", "Sprays tiny drops of liquid ink onto paper", "Prints one entire line at a time", "Uses heated pins on special paper"], ans: 1, exp: "Ink-jet printers spray tiny liquid ink drops. Higher dpi = better quality." },
+      { q: "A dot-matrix printer produces images by:", opts: ["Spraying ink", "Wire pins on print head striking an inked ribbon", "Using laser beams", "Heating special paper"], ans: 1, exp: "Dot-matrix uses tiny wire pins striking an inked ribbon against paper." },
+      { q: "An MFP (Multifunction Peripheral) can:", opts: ["Only print", "Print, scan, copy, and sometimes fax", "Only display video", "Only play audio"], ans: 1, exp: "MFP = all-in-one device: print + scan + copy (+ fax on some models)." },
+      { q: "Resolution on a display refers to:", opts: ["Brightness level", "Number of horizontal and vertical pixels", "Screen weight", "Power consumption"], ans: 1, exp: "Resolution = total pixels (horizontal × vertical). More pixels = sharper image." },
+      { q: "LCD stands for:", opts: ["Light Control Display", "Liquid Crystal Display", "Linear Circuit Device", "Low Current Display"], ans: 1, exp: "LCD = Liquid Crystal Display — uses liquid compound to present information." },
+      { q: "The GPU is responsible for:", opts: ["Processing word documents", "Controlling manipulation and display of graphics", "Managing network connections", "Storing files"], ans: 1, exp: "GPU = Graphics Processing Unit — handles rendering and displaying graphics." },
+      { q: "A thermal printer generates images by:", opts: ["Striking a ribbon", "Pushing heated pins against heat-sensitive paper", "Spraying ink", "Using a laser"], ans: 1, exp: "Thermal printers use electrically heated pins on heat-sensitive paper." },
+      { q: "Headphones differ from earbuds because headphones:", opts: ["Rest inside the ear canal", "Cover or sit outside the ear", "Are only used for phone calls", "Cannot play music"], ans: 1, exp: "Headphones cover/sit outside the ear. Earbuds rest inside the ear canal." },
+      { q: "A CRT monitor:", opts: ["Uses liquid crystal technology", "Contains a cathode-ray tube", "Is always portable", "Has the smallest footprint"], ans: 1, exp: "CRT = Cathode Ray Tube — older desktop monitors with much larger footprint than LCD." },
+      { q: "A data projector is used to:", opts: ["Print documents", "Project computer screen content onto a larger screen", "Store data", "Scan documents"], ans: 1, exp: "Data projectors (LCD, DLP) display computer screen content on a large screen/wall." }
+    ]
+  },
+  7: {
+    title: "CPU Architecture Comparison",
+    subtitle: "Week 7 — Intel, AMD & ARM: x86 vs RISC, AI NPUs & 2026 landscape",
+    color: "#ec4899",
+    topics: [
+      { title: "x86 (CISC) vs ARM (RISC)", items: [
+        "x86 = Complex Instruction Set Computing — powerful, complex operations per clock cycle.",
+        "x86 strengths: legacy desktop apps, heavy gaming, server virtualization; higher TDP (up to 250W+).",
+        "ARM = Reduced Instruction Set Computing — simple, power-efficient instructions.",
+        "ARM strengths: mobile devices, ultra-portable laptops; low TDP (15W–40W), minimal heat.",
+        "Industry shift: from raw clock speeds → AI efficiency and instruction density."
+      ]},
+      { title: "Intel — The x86 Foundation", items: [
+        "Architecture: Core Ultra — hybrid design with P-Cores (performance) and E-Cores (background).",
+        "Mobile: Lunar Lake — memory packaged on processor; Core Ultra 5/7/9 238V–288V series.",
+        "Desktop: Arrow Lake-S — Core Ultra 5 245K to 9 285K; LGA 1851 socket; up to 24 cores.",
+        "NPU 4.0 — up to 48 TOPS for local AI (Copilot+, translation, image generation).",
+        "Strength: unrivaled software compatibility and legacy enterprise support.",
+        "Process nodes: Intel 3 / TSMC N3."
+      ]},
+      { title: "AMD — The Multi-Core King", items: [
+        "Architecture: Zen 5 — scalable chiplet design using TSMC 4nm/3nm nodes.",
+        "3D V-Cache (Ryzen 9000X3D) — massive boosts in low-latency gaming tasks.",
+        "Ryzen AI 300 — industry-leading NPU performance for Copilot+ PCs (up to 50 TOPS).",
+        "Strength: superior multi-threaded performance per dollar in workstation tasks.",
+        "Typical battery: 14–16 hours on mobile platforms."
+      ]},
+      { title: "ARM — The Efficiency Revolution", items: [
+        "Architecture: RISC / SoC — Snapdragon X Elite and Apple M4 family.",
+        "Unified memory — extreme bandwidth for integrated graphics and AI.",
+        "Mobility: 20+ hours battery life; fanless thin-and-light designs.",
+        "Integrates memory and logic on single die — eliminates parasitic power draw.",
+        "Snapdragon X2 Elite: ARM Oryon Core, ~45 TOPS NPU, TSMC 4nm, 20–28 hr battery."
+      ]},
+      { title: "AI Performance & Manufacturing", items: [
+        "TOPS = Tera Operations Per Second — measures NPU AI processing speed.",
+        "Higher TOPS → faster local AI without cloud (Copilot+, real-time translation).",
+        "2024: 3nm and 4nm nodes standard for flagships.",
+        "2025: Intel transitions to 20A node with RibbonFET technology.",
+        "2026: Mass production of 2nm chips by TSMC and Intel 18A.",
+        "Future: Silicon Native AI, 3D cache stacking, Windows-on-ARM 100% app compatibility."
+      ]},
+      { title: "Which Architecture Wins?", items: [
+        "Gaming & peak performance → AMD / Intel (x86).",
+        "Pro mobility & battery life → ARM (Apple / Qualcomm).",
+        "Legacy app compatibility → Intel (x86).",
+        "2026 flagship NPU: Intel 48 TOPS, AMD 50 TOPS, Snapdragon X2 45 TOPS."
+      ], formula: "Intel Core Ultra 2  |  AMD Ryzen 9000  |  Snapdragon X2\nx86 Hybrid          |  x86 Zen 5       |  ARM Oryon\n48 TOPS NPU         |  50 TOPS NPU     |  45 TOPS NPU\n12–14 hr battery    |  14–16 hr        |  20–28 hr\n~125–250W TDP       |  ~170W           |  ~40–80W" }
+    ],
+    questions: [
+      { q: "CISC stands for:", opts: ["Complex Instruction Set Computing", "Central Integrated System Chip", "Compact Instruction Storage Code", "Core Internal System Computing"], ans: 0, exp: "CISC = Complex Instruction Set Computing — used by x86 (Intel/AMD) for powerful operations per clock cycle." },
+      { q: "RISC (used by ARM) is optimized for:", opts: ["Complex multi-step instructions", "Simple, power-efficient instructions", "Maximum TDP and heat output", "Legacy enterprise software only"], ans: 1, exp: "RISC = Reduced Instruction Set Computing — simple instructions, low power, predictable latency." },
+      { q: "Intel's hybrid CPU design uses:", opts: ["Only P-Cores", "P-Cores for performance and E-Cores for background tasks", "Only E-Cores", "ARM Oryon cores"], ans: 1, exp: "Intel Core Ultra uses P-Cores (performance) + E-Cores (efficiency/background) in a hybrid design." },
+      { q: "What does TOPS measure in AI processors?", opts: ["Battery life in hours", "Tera Operations Per Second for NPU performance", "Thermal Output Per Second", "Total Operating Power Supply"], ans: 1, exp: "TOPS = Tera Operations Per Second — measures how fast the NPU can run AI workloads locally." },
+      { q: "Intel Lunar Lake mobile processors feature NPU 4.0 with up to:", opts: ["25 TOPS", "48 TOPS", "50 TOPS", "45 TOPS"], ans: 1, exp: "Intel Lunar Lake NPU 4.0 delivers up to 48 TOPS for Copilot+ and local AI tasks." },
+      { q: "AMD's 3D V-Cache (Ryzen 9000X3D) primarily boosts:", opts: ["Battery life", "Low-latency gaming performance", "Legacy app compatibility", "Manufacturing at 2nm"], ans: 1, exp: "3D V-Cache stacks extra cache vertically, giving massive boosts in gaming and low-latency tasks." },
+      { q: "Which architecture leads in ultra-long battery life (20+ hours)?", opts: ["x86 Intel only", "x86 AMD only", "ARM (Apple M-series / Snapdragon X)", "All are equal"], ans: 2, exp: "ARM chips integrate memory on-die and use RISC efficiency — leaders in 20–28 hour battery life." },
+      { q: "Intel Arrow Lake-S desktop processors use which socket?", opts: ["AM5", "LGA 1851", "LGA 1700", "BGA mobile socket"], ans: 1, exp: "Arrow Lake-S desktop CPUs use the new LGA 1851 socket with Intel 800-series motherboards." },
+      { q: "AMD Zen 5 architecture uses a:", opts: ["Monolithic single-die only design", "Scalable chiplet design on TSMC nodes", "ARM Oryon core layout", "Pure RISC with no x86 support"], ans: 1, exp: "AMD Zen 5 uses chiplet design — scalable modules on TSMC 4nm/3nm process nodes." },
+      { q: "For legacy software compatibility, which vendor is strongest?", opts: ["ARM / Qualcomm", "Apple Silicon", "Intel (x86)", "None — all equal"], ans: 2, exp: "Intel x86 has unrivaled legacy enterprise and Windows app compatibility." },
+      { q: "Mass production of 2nm chips is expected around:", opts: ["2022", "2024", "2026", "2030"], ans: 2, exp: "The roadmap shows 2026 for mass production of 2nm by TSMC and Intel 18A." },
+      { q: "In the 2026 flagship comparison, which has the highest NPU TOPS?", opts: ["Intel Core Ultra 2 (48 TOPS)", "AMD Ryzen 9000 (50 TOPS)", "Snapdragon X2 Elite (45 TOPS)", "All have 48 TOPS"], ans: 1, exp: "AMD Ryzen 9000 leads NPU at 50 TOPS, followed by Intel at 48 and Snapdragon X2 at 45." }
+    ]
+  }
+};
+
+let currentWeek = 1;
+let currentMode = 'study';
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+let quizFinished = false;
+let selectedOption = null;
+
+const app = document.getElementById('app');
+
+function setWeekTheme(week) {
+  document.documentElement.style.setProperty('--week-color', WEEKS[week].color);
+}
+
+function scrollActiveWeekTab() {
+  const active = document.querySelector('.week-tab.active');
+  if (active) active.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+}
+
+function weekHeaderHTML(week, extra = '') {
+  const w = WEEKS[week];
+  return `<div class="week-header">
+    <div class="week-num" style="background:${w.color}18;color:${w.color};border:1px solid ${w.color}40">W${week}</div>
+    <div class="week-header-text"><h2>${w.title}${extra}</h2><p>${w.subtitle}</p></div>
+  </div>`;
+}
+
+function renderStudy(week) {
+  const w = WEEKS[week];
+  let html = weekHeaderHTML(week) + `<div class="topic-grid">`;
+
+  w.topics.forEach(t => {
+    html += `<div class="topic-card"><h3>${t.title}</h3><ul>`;
+    t.items.forEach(item => { html += `<li>${item}</li>`; });
+    html += `</ul>`;
+    if (t.formula) html += `<div class="formula-box">${t.formula.replace(/\n/g, '<br>')}</div>`;
+    html += `</div>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+function renderQuiz(week) {
+  if (quizFinished) return renderResults(week);
+  const w = WEEKS[week];
+  const qs = w.questions;
+  const q = qs[quizIndex];
+  const letters = ['A','B','C','D'];
+
+  let html = weekHeaderHTML(week, ' — Quiz') + `<p style="color:var(--muted);font-size:0.88rem;margin:-0.75rem 0 1rem;padding-left:clamp(12px,3vw,18px)">Question ${quizIndex + 1} of ${qs.length}</p>`;
+
+  html += `<div class="quiz-progress">
+    <div class="progress-bar"><div class="progress-fill" style="width:${((quizIndex)/qs.length)*100}%"></div></div>
+    <span class="progress-label">${quizIndex}/${qs.length}</span>
+    <span class="score-badge">${quizScore} correct</span>
+  </div>`;
+
+  html += `<div class="quiz-card">
+    <div class="q-num">Question ${quizIndex + 1}</div>
+    <div class="q-text">${q.q}</div>
+    <div class="options">`;
+
+  q.opts.forEach((opt, i) => {
+    let cls = 'option';
+    if (quizAnswered) {
+      cls += ' disabled';
+      if (i === q.ans) cls += ' correct';
+      else if (i === selectedOption) cls += ' wrong';
+    } else if (selectedOption === i) {
+      cls += ' selected';
+    }
+    html += `<div class="${cls}" data-i="${i}"><span class="letter">${letters[i]}</span><span class="opt-text">${opt}</span></div>`;
+  });
+
+  html += `</div><div class="explanation ${quizAnswered ? 'show' : ''}">${q.exp}</div>`;
+  html += `<div class="quiz-controls">`;
+
+  if (!quizAnswered) {
+    html += `<button class="btn btn-primary" id="check-btn" ${selectedOption === null ? 'disabled' : ''}>Check Answer</button>`;
+  } else {
+    html += `<button class="btn btn-success" id="next-btn">${quizIndex < qs.length - 1 ? 'Next Question →' : 'See Results'}</button>`;
+  }
+  html += `<button class="btn btn-secondary" id="reset-btn">Restart Quiz</button>`;
+  html += `</div></div>`;
+  return html;
+}
+
+function renderResults(week) {
+  const w = WEEKS[week];
+  const total = w.questions.length;
+  const pct = Math.round((quizScore / total) * 100);
+  let msg = pct >= 90 ? 'Excellent! You are exam-ready!' : pct >= 70 ? 'Good job! Review the ones you missed.' : pct >= 50 ? 'Keep studying — you are getting there!' : 'Review the study notes and try again!';
+
+  return `<div class="results" style="--pct:${pct}">
+    <div class="results-ring"><div class="results-score">${quizScore}/${total}</div></div>
+    <h3>${pct}% — Week ${week}</h3>
+    <p>${msg}</p>
+    <div class="quiz-controls">
+      <button class="btn btn-primary" id="retry-btn">Try Again</button>
+      <button class="btn btn-secondary" id="answers-btn">View Answer Key</button>
+    </div>
+  </div>`;
+}
+
+function renderAnswers(week) {
+  const w = WEEKS[week];
+  const letters = ['A','B','C','D'];
+  let html = weekHeaderHTML(week, ' — Answer Key') + `<p style="color:var(--muted);font-size:0.88rem;margin:-0.75rem 0 1rem;padding-left:clamp(12px,3vw,18px)">All ${w.questions.length} questions with correct answers</p><div class="answer-list">`;
+
+  w.questions.forEach((q, i) => {
+    html += `<div class="answer-item">
+      <div class="q-label">Q${i + 1}</div>
+      <div class="q-short">${q.q}</div>
+      <div class="ans">Answer: ${letters[q.ans]}. ${q.opts[q.ans]}</div>
+      <div class="exp">${q.exp}</div>
+    </div>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+function resetQuiz() {
+  quizIndex = 0;
+  quizScore = 0;
+  quizAnswered = false;
+  quizFinished = false;
+  selectedOption = null;
+}
+
+function render(scrollTop = false) {
+  setWeekTheme(currentWeek);
+  let html = '';
+  if (currentMode === 'study') html = renderStudy(currentWeek);
+  else if (currentMode === 'quiz') html = renderQuiz(currentWeek);
+  else html = renderAnswers(currentWeek);
+  app.style.animation = 'none';
+  app.offsetHeight;
+  app.style.animation = '';
+  app.innerHTML = html;
+  bindEvents();
+  scrollActiveWeekTab();
+  if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function bindEvents() {
+  document.querySelectorAll('.option:not(.disabled)').forEach(el => {
+    el.addEventListener('click', () => {
+      if (quizAnswered) return;
+      selectedOption = parseInt(el.dataset.i);
+      render();
+    });
+  });
+
+  const checkBtn = document.getElementById('check-btn');
+  if (checkBtn) checkBtn.addEventListener('click', () => {
+    if (selectedOption === null) return;
+    quizAnswered = true;
+    if (selectedOption === WEEKS[currentWeek].questions[quizIndex].ans) quizScore++;
+    render();
+  });
+
+  const nextBtn = document.getElementById('next-btn');
+  if (nextBtn) nextBtn.addEventListener('click', () => {
+    if (quizIndex < WEEKS[currentWeek].questions.length - 1) {
+      quizIndex++;
+      quizAnswered = false;
+      selectedOption = null;
+    } else {
+      quizFinished = true;
+    }
+    render();
+  });
+
+  document.getElementById('reset-btn')?.addEventListener('click', () => { resetQuiz(); render(); });
+  document.getElementById('retry-btn')?.addEventListener('click', () => { resetQuiz(); render(); });
+  document.getElementById('answers-btn')?.addEventListener('click', () => {
+    currentMode = 'answers';
+    document.querySelectorAll('.mode-tab').forEach(t => t.classList.toggle('active', t.dataset.mode === 'answers'));
+    resetQuiz();
+    render();
+  });
+}
+
+document.querySelectorAll('.mode-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    currentMode = tab.dataset.mode;
+    document.querySelectorAll('.mode-tab').forEach(t => t.classList.toggle('active', t === tab));
+    resetQuiz();
+    render(true);
+  });
+});
+
+document.querySelectorAll('.week-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    currentWeek = parseInt(tab.dataset.week);
+    document.querySelectorAll('.week-tab').forEach(t => t.classList.toggle('active', t === tab));
+    resetQuiz();
+    render(true);
+  });
+});
+
+const totalQ = Object.values(WEEKS).reduce((s, w) => s + w.questions.length, 0);
+document.getElementById('total-q').textContent = totalQ;
+render(true);
+</script>
+</body>
+</html>
