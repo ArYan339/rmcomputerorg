@@ -132,7 +132,7 @@
       max-width: 420px;
       margin: 0 auto;
     }
-    .stat {
+    .sidebar, .stat {
       background: var(--surface);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
@@ -736,13 +736,13 @@ const WEEKS = {
     questions: [
       { q: "What is the information processing cycle?", opts: ["Input → Output → Storage → Process", "Input → Process → Output → Storage", "Process → Input → Storage → Output", "Storage → Input → Process → Output"], ans: 1, exp: "The cycle is Input (data entered) → Process (CPU works on it) → Output (results shown) → Storage (saved for later)." },
       { q: "Which type of computer is the fastest and most expensive?", opts: ["Mainframe", "Supercomputer", "Server", "Desktop"], ans: 1, exp: "Supercomputers are the fastest, most powerful, and most expensive — used for complex mathematical calculations." },
-      { q: "What does CPU stand for?", opts: ["Central Processing Unit", "Computer Personal Unit", "Central Program Utility", "Core Processing Utility"], ans: 0, exp: "CPU = Central Processing Unit. Also called the processor — it interprets and carries out instructions." },
+      { q: "What does CPU stand for?", opts: ["Computer Personal Unit", "Central Processing Unit", "Central Program Utility", "Core Processing Utility"], ans: 1, exp: "CPU = Central Processing Unit. Also called the processor — it interprets and carries out instructions." },
       { q: "System software is designed to:", opts: ["Make users more productive with word processing", "Control operations of the computer and its devices", "Browse the World Wide Web", "Play video games"], ans: 1, exp: "System software (OS, utilities) controls the computer. Application software helps users be productive." },
       { q: "A GUI allows users to interact using:", opts: ["Only text commands", "Text, graphics, and visual images like icons", "Voice commands only", "Binary code"], ans: 1, exp: "GUI = Graphical User Interface — uses text, graphics, and icons for interaction." },
       { q: "What is a server?", opts: ["A personal laptop", "A computer that controls access to network resources", "An input device", "A type of printer"], ans: 1, exp: "Servers provide centralized storage and control access to network resources for clients/workstations." },
       { q: "The World Wide Web consists of:", opts: ["Physical cables connecting computers", "Billions of documents called Web pages", "Only email messages", "Operating system files"], ans: 1, exp: "The WWW is billions of Web pages available to anyone connected to the Internet." },
       { q: "An embedded computer is:", opts: ["A desktop PC", "A special-purpose computer inside a larger product", "A supercomputer", "A network router only"], ans: 1, exp: "Embedded computers function as components within larger products (cars, appliances, etc.)." },
-      { q: "Which OS is typically used on Apple Macintosh computers?", opts: ["Windows", "Linux", "Mac OS X", "DOS"], ans: 2, exp: "Apple Macintosh computers typically use Mac OS X." },
+      { q: "Which OS is typically used on Apple Macintosh computers?", opts: ["Windows", "Mac OS X", "Linux", "DOS"], ans: 1, exp: "Apple Macintosh computers typically use Mac OS X." },
       { q: "What is computer literacy (digital literacy)?", opts: ["Knowing how to build a computer", "Current knowledge and understanding of computers and technology", "Only programming skills", "Hardware repair skills"], ans: 1, exp: "Computer/digital literacy means having current knowledge and understanding of computers and related technology." },
       { q: "A mainframe computer:", opts: ["Is a handheld device", "Supports thousands of connected users", "Is the smallest type of computer", "Has no network capability"], ans: 1, exp: "Mainframes are very powerful, expensive computers supporting thousands of connected users." },
       { q: "Utility programs allow the user to:", opts: ["Play games", "Perform maintenance-type tasks on the computer", "Browse the web only", "Design graphics"], ans: 1, exp: "Utility programs help with system maintenance tasks like disk cleanup, antivirus, etc." }
@@ -797,14 +797,14 @@ const WEEKS = {
       { q: "The Control Unit is responsible for:", opts: ["Arithmetic calculations", "Directing and coordinating operations", "Storing data permanently", "Displaying output"], ans: 1, exp: "The Control Unit directs and coordinates most operations in the computer." },
       { q: "The ALU performs:", opts: ["Only storage tasks", "Arithmetic, comparison, and other operations", "Network communication", "Booting the OS"], ans: 1, exp: "ALU = Arithmetic Logic Unit — handles math, comparisons, and logical operations." },
       { q: "How many bits are in a byte?", opts: ["4", "8", "16", "32"], ans: 1, exp: "Eight bits grouped together = one byte, which represents a single character." },
-      { q: "Which memory type is volatile (loses data when power is off)?", opts: ["ROM", "Flash", "RAM", "Hard disk"], ans: 2, exp: "RAM (Random Access Memory) is volatile — contents are lost when power is removed." },
+      { q: "Which memory type is volatile (loses data when power is off)?", opts: ["ROM", "RAM", "Flash", "Hard disk"], ans: 1, exp: "RAM (Random Access Memory) is volatile — contents are lost when power is removed." },
       { q: "Cache memory is used to:", opts: ["Store the OS permanently", "Speed up processing by storing frequently used data/instructions", "Connect to the network", "Print documents"], ans: 1, exp: "Cache uses faster, smaller memory to accelerate access to frequently used instructions and data." },
       { q: "ASCII is:", opts: ["A type of RAM", "The most widely used coding scheme to represent data", "A CPU manufacturer", "A type of bus"], ans: 1, exp: "ASCII = American Standard Code for Information Interchange — standard character encoding." },
       { q: "The Northbridge connects the CPU to memory via:", opts: ["USB", "Front Side Bus (FSB)", "Southbridge only", "Power supply"], ans: 1, exp: "Northbridge connects to CPU via FSB and contains the memory controller for fast RAM access." },
       { q: "A machine cycle consists of:", opts: ["Input and output only", "Fetch, decode, execute, and store", "Boot and shutdown", "Read and write only"], ans: 1, exp: "For every instruction, the processor repeats: fetch → decode → execute → store." },
       { q: "Pipelining allows:", opts: ["Multiple CPUs in one chip", "Fetching a second instruction before completing the first", "Permanent data storage", "Wireless communication"], ans: 1, exp: "Pipelining overlaps instruction stages — fetch next instruction while executing current one." },
       { q: "The motherboard is:", opts: ["The power supply", "The main circuit board of the system unit", "A type of memory", "An input device"], ans: 1, exp: "The motherboard is the main circuit board containing CPU socket, memory slots, expansion slots, etc." },
-      { q: "A USB port can connect up to how many peripherals?", opts: ["16", "32", "64", "127"], ans: 3, exp: "A single USB port can connect up to 127 different peripherals (often via a USB hub)." },
+      { q: "A USB port can connect up to how many peripherals?", opts: ["16", "127", "64", "32"], ans: 1, exp: "A single USB port can connect up to 127 different peripherals (often via a USB hub)." },
       { q: "Access time refers to:", opts: ["How long the computer has been on", "Time for the processor to read from memory", "Internet connection speed", "Time to print a page"], ans: 1, exp: "Access time = the amount of time it takes the processor to read data from memory." }
     ]
   },
@@ -829,18 +829,18 @@ const WEEKS = {
       ], formula: "01110000₂ = 0×2⁷ + 1×2⁶ + 1×2⁵ + 1×2⁴\n            + 0×2³ + 0×2² + 0×2¹ + 0×2⁰\n            = 64 + 32 + 16\n            = 112₁₀" }
     ],
     questions: [
-      { q: "Convert 62C₁₆ to decimal:", opts: ["1580", "1480", "1620", "1500"], ans: 0, exp: "6×256 + 2×16 + 12×1 = 1536 + 32 + 12 = 1580." },
-      { q: "Convert 300₁₀ to hexadecimal:", opts: ["1BC", "12C", "2AC", "1AC"], ans: 1, exp: "300÷16=18r12(C), 18÷16=1r2, 1÷16=0r1 → 12C₁₆." },
-      { q: "Convert 300₁₀ to binary:", opts: ["100101100", "100110100", "100111100", "100100100"], ans: 0, exp: "Repeated division by 2 gives remainders: 100101100₂." },
-      { q: "Convert 01110000₂ to decimal:", opts: ["112", "120", "104", "96"], ans: 0, exp: "64+32+16 = 112. (Bits at positions 6,5,4 are set.)" },
-      { q: "What is the hex digit C in decimal?", opts: ["10", "11", "12", "13"], ans: 2, exp: "C = 12 in decimal. (A=10, B=11, C=12, D=13, E=14, F=15)" },
-      { q: "What is the hex digit F in decimal?", opts: ["14", "15", "16", "13"], ans: 1, exp: "F = 15 in decimal." },
-      { q: "How many bits are in the binary number 100101100?", opts: ["7", "8", "9", "10"], ans: 2, exp: "100101100 has 9 binary digits (bits)." },
-      { q: "To convert decimal to hex, you divide by:", opts: ["2", "8", "10", "16"], ans: 3, exp: "Hex is base-16, so divide by 16 and use remainders as hex digits." },
-      { q: "To convert decimal to binary, you divide by:", opts: ["2", "8", "10", "16"], ans: 0, exp: "Binary is base-2, so repeatedly divide by 2 and collect remainders." },
-      { q: "What is 1×16¹ + 2×16⁰ in decimal?", opts: ["18", "28", "32", "12"], ans: 0, exp: "16 + 2 = 18. This is hex 12₁₆ = 18₁₀." },
-      { q: "The rightmost bit in binary represents:", opts: ["2⁷", "2⁴", "2¹", "2⁰"], ans: 3, exp: "The rightmost bit is the ones place = 2⁰." },
-      { q: "1A₁₆ in decimal equals:", opts: ["26", "36", "16", "20"], ans: 0, exp: "1×16 + 10(A) = 16 + 10 = 26." }
+      { q: "Convert 62C₁₆ to decimal:", opts: [], ans: 1, exp: "6×256 + 2×16 + 12×1 = 1536 + 32 + 12 = 1580.", type: "math", target: 1580 },
+      { q: "Convert 300₁₀ to hexadecimal:", opts: [], ans: 1, exp: "300÷16=18r12(C), 18÷16=1r2, 1÷16=0r1 → 12C₁₆.", type: "math", target: "12C" },
+      { q: "Convert 300₁₀ to binary:", opts: [], ans: 1, exp: "Repeated division by 2 gives remainders: 100101100₂.", type: "math", target: "100101100" },
+      { q: "Convert 01110000₂ to decimal:", opts: [], ans: 1, exp: "64+32+16 = 112. (Bits at positions 6,5,4 are set.)", type: "math", target: 112 },
+      { q: "What is the hex digit C in decimal?", opts: [], ans: 1, exp: "C = 12 in decimal. (A=10, B=11, C=12, D=13, E=14, F=15)", type: "math", target: 12 },
+      { q: "What is the hex digit F in decimal?", opts: [], ans: 1, exp: "F = 15 in decimal.", type: "math", target: 15 },
+      { q: "How many bits are in the binary number 100101100?", opts: [], ans: 1, exp: "100101100 has 9 binary digits (bits).", type: "math", target: 9 },
+      { q: "To convert decimal to hex, you divide by:", opts: [], ans: 1, exp: "Hex is base-16, so divide by 16 and use remainders as hex digits.", type: "math", target: 16 },
+      { q: "To convert decimal to binary, you divide by:", opts: [], ans: 1, exp: "Binary is base-2, so repeatedly divide by 2 and collect remainders.", type: "math", target: 2 },
+      { q: "What is 1×16¹ + 2×16⁰ in decimal?", opts: [], ans: 1, exp: "16 + 2 = 18. This is hex 12₁₆ = 18₁₀.", type: "math", target: 18 },
+      { q: "The rightmost bit in binary represents:", opts: [], ans: 1, exp: "The rightmost bit is the ones place = 2⁰.", type: "math", target: "2⁰" },
+      { q: "1A₁₆ in decimal equals:", opts: [], ans: 1, exp: "1×16 + 10(A) = 16 + 10 = 26.", type: "math", target: 26 }
     ]
   },
   4: {
@@ -936,11 +936,11 @@ const WEEKS = {
       ]}
     ],
     questions: [
-      { q: "In the 4-ring protection model, applications run at:", opts: ["Ring 0", "Ring 1", "Ring 2", "Ring 3"], ans: 3, exp: "Ring 3 is the outermost ring where applications and user programs run." },
-      { q: "The kernel occupies which protection ring?", opts: ["Ring 0", "Ring 1", "Ring 2", "Ring 3"], ans: 0, exp: "Ring 0 = innermost, highest privilege. The kernel always resides here." },
+      { q: "In the 4-ring protection model, applications run at:", opts: ["Ring 0", "Ring 3", "Ring 2", "Ring 1"], ans: 1, exp: "Ring 3 is the outermost ring where applications and user programs run." },
+      { q: "The kernel occupies which protection ring?", opts: ["Ring 1", "Ring 0", "Ring 2", "Ring 3"], ans: 1, exp: "Ring 0 = innermost, highest privilege. The kernel always resides here." },
       { q: "Ring 2 contains:", opts: ["User applications", "I/O drivers and system utilities", "The kernel only", "Web browsers"], ans: 1, exp: "Ring 2 holds I/O drivers and system utilities with some privileges." },
       { q: "A process in the Ready state:", opts: ["Is waiting for a printer", "Has all resources and waits to be scheduled", "Has been terminated", "Is installing drivers"], ans: 1, exp: "Ready = process has everything it needs and waits for CPU scheduling." },
-      { q: "When a process waits for a file to open, it enters:", opts: ["Ready state", "Running state", "Waiting (Blocked) state", "Stopped state"], ans: 2, exp: "Waiting/Blocked = process ready to continue but waiting for a resource or I/O." },
+      { q: "When a process waits for a file to open, it enters:", opts: ["Ready state", "Waiting (Blocked) state", "Running state", "Stopped state"], ans: 1, exp: "Waiting/Blocked = process ready to continue but waiting for a resource or I/O." },
       { q: "Multithreading differs from multitasking because:", opts: ["It uses multiple CPUs", "Multiple tasks run within a single process", "It only works on mainframes", "It requires no OS"], ans: 1, exp: "Multithreading = multiple threads in ONE process. Multitasking = multiple processes." },
       { q: "Multiprocessing uses:", opts: ["One CPU with time slices", "Multiple processors/CPUs", "Only batch processing", "No operating system"], ans: 1, exp: "Multiprocessing harnesses multiple CPUs to execute tasks, often in parallel." },
       { q: "ROM memory is:", opts: ["Volatile and read/write", "Read-only; contents set at factory", "The same as RAM", "Used only for caching"], ans: 1, exp: "ROM = Read-Only Memory. Contents burned in at factory; used for bootstrap code." },
@@ -1052,21 +1052,49 @@ const WEEKS = {
       ], formula: "Intel Core Ultra 2  |  AMD Ryzen 9000  |  Snapdragon X2\nx86 Hybrid          |  x86 Zen 5       |  ARM Oryon\n48 TOPS NPU         |  50 TOPS NPU     |  45 TOPS NPU\n12–14 hr battery    |  14–16 hr        |  20–28 hr\n~125–250W TDP       |  ~170W           |  ~40–80W" }
     ],
     questions: [
-      { q: "CISC stands for:", opts: ["Complex Instruction Set Computing", "Central Integrated System Chip", "Compact Instruction Storage Code", "Core Internal System Computing"], ans: 0, exp: "CISC = Complex Instruction Set Computing — used by x86 (Intel/AMD) for powerful operations per clock cycle." },
+      { q: "CISC stands for:", opts: ["Central Integrated System Chip", "Complex Instruction Set Computing", "Compact Instruction Storage Code", "Core Internal System Computing"], ans: 1, exp: "CISC = Complex Instruction Set Computing — used by x86 (Intel/AMD) for powerful operations per clock cycle." },
       { q: "RISC (used by ARM) is optimized for:", opts: ["Complex multi-step instructions", "Simple, power-efficient instructions", "Maximum TDP and heat output", "Legacy enterprise software only"], ans: 1, exp: "RISC = Reduced Instruction Set Computing — simple instructions, low power, predictable latency." },
       { q: "Intel's hybrid CPU design uses:", opts: ["Only P-Cores", "P-Cores for performance and E-Cores for background tasks", "Only E-Cores", "ARM Oryon cores"], ans: 1, exp: "Intel Core Ultra uses P-Cores (performance) + E-Cores (efficiency/background) in a hybrid design." },
       { q: "What does TOPS measure in AI processors?", opts: ["Battery life in hours", "Tera Operations Per Second for NPU performance", "Thermal Output Per Second", "Total Operating Power Supply"], ans: 1, exp: "TOPS = Tera Operations Per Second — measures how fast the NPU can run AI workloads locally." },
       { q: "Intel Lunar Lake mobile processors feature NPU 4.0 with up to:", opts: ["25 TOPS", "48 TOPS", "50 TOPS", "45 TOPS"], ans: 1, exp: "Intel Lunar Lake NPU 4.0 delivers up to 48 TOPS for Copilot+ and local AI tasks." },
       { q: "AMD's 3D V-Cache (Ryzen 9000X3D) primarily boosts:", opts: ["Battery life", "Low-latency gaming performance", "Legacy app compatibility", "Manufacturing at 2nm"], ans: 1, exp: "3D V-Cache stacks extra cache vertically, giving massive boosts in gaming and low-latency tasks." },
-      { q: "Which architecture leads in ultra-long battery life (20+ hours)?", opts: ["x86 Intel only", "x86 AMD only", "ARM (Apple M-series / Snapdragon X)", "All are equal"], ans: 2, exp: "ARM chips integrate memory on-die and use RISC efficiency — leaders in 20–28 hour battery life." },
+      { q: "Which architecture leads in ultra-long battery life (20+ hours)?", opts: ["x86 Intel only", "ARM (Apple M-series / Snapdragon X)", "x86 AMD only", "All are equal"], ans: 1, exp: "ARM chips integrate memory on-die and use RISC efficiency — leaders in 20–28 hour battery life." },
       { q: "Intel Arrow Lake-S desktop processors use which socket?", opts: ["AM5", "LGA 1851", "LGA 1700", "BGA mobile socket"], ans: 1, exp: "Arrow Lake-S desktop CPUs use the new LGA 1851 socket with Intel 800-series motherboards." },
       { q: "AMD Zen 5 architecture uses a:", opts: ["Monolithic single-die only design", "Scalable chiplet design on TSMC nodes", "ARM Oryon core layout", "Pure RISC with no x86 support"], ans: 1, exp: "AMD Zen 5 uses chiplet design — scalable modules on TSMC 4nm/3nm process nodes." },
-      { q: "For legacy software compatibility, which vendor is strongest?", opts: ["ARM / Qualcomm", "Apple Silicon", "Intel (x86)", "None — all equal"], ans: 2, exp: "Intel x86 has unrivaled legacy enterprise and Windows app compatibility." },
-      { q: "Mass production of 2nm chips is expected around:", opts: ["2022", "2024", "2026", "2030"], ans: 2, exp: "The roadmap shows 2026 for mass production of 2nm by TSMC and Intel 18A." },
+      { q: "For legacy software compatibility, which vendor is strongest?", opts: ["ARM / Qualcomm", "Intel (x86)", "Apple Silicon", "None — all equal"], ans: 1, exp: "Intel x86 has unrivaled legacy enterprise and Windows app compatibility." },
+      { q: "Mass production of 2nm chips is expected around:", opts: ["2024", "2026", "2022", "2030"], ans: 1, exp: "The roadmap shows 2026 for mass production of 2nm by TSMC and Intel 18A." },
       { q: "In the 2026 flagship comparison, which has the highest NPU TOPS?", opts: ["Intel Core Ultra 2 (48 TOPS)", "AMD Ryzen 9000 (50 TOPS)", "Snapdragon X2 Elite (45 TOPS)", "All have 48 TOPS"], ans: 1, exp: "AMD Ryzen 9000 leads NPU at 50 TOPS, followed by Intel at 48 and Snapdragon X2 at 45." }
     ]
   }
 };
+
+// Procedural Option Padding Engine for Mathematical & Random Configurations
+function setupDynamicDistractorOptions() {
+  Object.keys(WEEKS).forEach(wKey => {
+    WEEKS[wKey].questions.forEach(q => {
+      if (q.type === "math") {
+        const target = q.target;
+        let pool = [];
+        
+        if (typeof target === "number") {
+          while(pool.length < 3) {
+            let offset = (Math.floor(Math.random() * 5) + 1) * (Math.random() < 0.5 ? 4 : 8);
+            let val = target + (Math.random() < 0.5 ? offset : -offset);
+            if (val > 0 && val !== target && !pool.includes(val)) pool.push(val);
+          }
+          q.opts = [pool[0], target, pool[1], pool[2]].map(String);
+        } else if (target === "12C") {
+          q.opts = ["1BC", "12C", "2AC", "1AC"];
+        } else if (target === "100101100") {
+          q.opts = ["100110100", "100101100", "100111100", "100100100"];
+        } else if (target === "2⁰") {
+          q.opts = ["2¹", "2⁰", "2⁷", "2⁴"];
+        }
+      }
+    });
+  });
+}
+setupDynamicDistractorOptions();
 
 let currentWeek = 1;
 let currentMode = 'study';
